@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.url">jdbc:postgresql://localhost:5432/mini_bank</property>
+        <property name="hibernate.connection.username">postgres</property>
+        <property name="hibernate.connection.password"/>
+        <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
+        <property name="hibernate.dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+        <property name="hibernate.show_sql">true</property>
+        <property name="format_sql">true</property>
+<!--        <property name="hibernate.cache.use_second_level_cache">true</property>-->
+<!--        <property name="hibernate.cache.region.factory_class">JCacheRegionFactory</property>-->
+        <property name="hibernate.hbm2ddl.auto">validate</property>
+<!--        <property name="hibernate.cache.use_query_cache">true</property>-->
+        <property name="hibernate.current_session_context_class">thread</property>
+        <!--    <property name="hibernate.connection.isolation">8</property>-->
+
+<!--        <property name="hibernate.hbm2ddl.auto">create</property>-->
+
+        <mapping class="ru.course.minibank.domain.Account"/>
+        <mapping class="ru.course.minibank.domain.Transfer"/>
+        <mapping class="ru.course.minibank.domain.Client"/>
+        <mapping class="ru.course.minibank.domain.AccountStatus"/>
+        <mapping class="ru.course.minibank.domain.Account$Currency"/>
+        <!-- DB schema will be updated if needed -->
+    </session-factory>
+</hibernate-configuration>
